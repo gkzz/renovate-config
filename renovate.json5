@@ -10,7 +10,7 @@
     "helpers:pinGitHubActionDigestsToSemver",
   ],
 
-  // PR のラベル指定
+  // 更新 PR に以下のラベルを付ける。
   // Apply these labels to update PRs.
   labels: ["renovate", "Type: Dependencies"],
 
@@ -18,8 +18,8 @@
   // Interpret schedules and other date and time settings in Japan Standard Time.
   timezone: "Asia/Tokyo",
 
-  // 下記を参考に月曜いっぱいとする。
-  // Allow updates throughout Monday, following the guidance below.
+  // 以下の記事を参考に、更新を月曜日の終日に許可する。
+  // Allow updates throughout Monday, following the guidance in the article below.
   // https://zenn.dev/studist/articles/rethinking-renovate-config-for-security
   schedule: ["on monday"],
 
@@ -29,8 +29,8 @@
     enabled: false,
   },
 
-  // Renovate による自動マージは行わず、マージ判断は人間に委ねる。
-  // Require manual review and merging for updates.
+  // 自動マージを無効にし、更新 PR をマージするかどうかはレビュー担当者が判断する。
+  // Disable automerge so reviewers can decide whether to merge each update PR.
   automerge: false,
 
   // Dependency Dashboard を有効にし、dependency update の確認・承認キューとして使用する。
@@ -45,8 +45,8 @@
 
   // PR 本文に changelog / release notes を取得して表示する。
   // Fetch changelogs and release notes for the PR body.
-  // 取得できない package では、PR 表の source 情報と手動確認で補完する。
-  // If release notes are unavailable, use the source information in the PR table and check it manually.
+  // 変更履歴やリリースノートを取得できない場合は、PR の表にあるソース情報を手がかりに手動で確認する。
+  // If neither is available, review the changes manually using the source information in the PR table.
   fetchChangeLogs: "pr",
 
   // Dependency Dashboard に共通のレビュー方針を表示する。
@@ -95,8 +95,8 @@
     },
 
     {
-      // GitHub Actions の major update は通常更新と混ぜず、breaking change を個別にレビューする。
-      // Review breaking changes in GitHub Actions major updates separately from routine updates.
+      // GitHub Actions のメジャー更新は通常の更新と分け、破壊的変更を個別に確認する。
+      // Keep major GitHub Actions updates separate from routine updates so reviewers can check breaking changes independently.
       description: "Keep GitHub Actions major updates separate from routine CI maintenance.",
       matchManagers: ["github-actions"],
       matchUpdateTypes: ["major"],
@@ -108,8 +108,8 @@
     },
 
     {
-      // 更新判断に必要なバージョン・リリース日時・経過日数・changelog 有無・温度感を表示する。
-      // Show versions, release dates, version ages, changelog availability, and the suggested review approach.
+      // 更新判断に必要なバージョン、リリース日時、経過日数、変更履歴の有無、確認の目安を表示する。
+      // Show versions, release dates, days since release, changelog availability, and what to focus on during review.
       matchManagers: ["github-actions", "mise"],
       prBodyColumns: [
         "Package",
@@ -138,7 +138,7 @@
   // 脆弱性の検知・判断は GitHub の Security -> Dependabot に寄せる。
   // Use GitHub Dependabot in the Security tab to detect and assess vulnerabilities.
   // Renovate の vulnerabilityAlerts は security PR を即時作成し得るため無効化する。
-  // Disable Renovate vulnerabilityAlerts because it can open security PRs immediately.
+  // Disable Renovate's `vulnerabilityAlerts` setting because it can open security PRs immediately.
   // https://docs.renovatebot.com/configuration-options/#vulnerabilityalerts
   vulnerabilityAlerts: {
     enabled: false,
