@@ -50,7 +50,26 @@ This preset disables Node.js major updates and separates patch and minor updates
 Approve minor updates in the Dependency Dashboard after reviewing patch updates.
 When adopting this preset in `gkzz/renodash`, remove the two equivalent Node.js rules from its local `packageRules`.
 
+## Go
+
+To opt in, extend [`go-preset.json5`](go-preset.json5) after the default preset.
+
+```json5
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "github>gkzz/renovate-config",
+    "github>gkzz/renovate-config:go-preset.json5",
+  ],
+}
+```
+
+- Renovate allows major, minor, and patch updates for direct Go module dependencies. Indirect dependencies are eligible for updates, with major updates disabled.
+- Renovate runs `go mod tidy` after non-major module updates when `go.sum` exists. For direct major updates, review any import-path and application changes and run `go mod tidy` manually before merging. Review changes to `go.mod` and `go.sum`, including any increase in the minimum Go version required by an updated dependency.
+- The `go` directive in `go.mod` declares the minimum required Go version. The preset disables standalone updates to that directive and leaves `toolchain` directive updates to Renovate's standard behavior.
+- If you use mise, pin the Go version for development and CI in your mise configuration. Renovate's built-in mise manager updates supported tools such as `go` and `golangci-lint` under the default preset's `toolchain` group. The module rules also work without mise.
+
 ## Validation
 
-[CI](.github/workflows/validate.yml) runs `actionlint` and validates all four preset files and this repository's `renovate.json` with `renovate-config-validator`.
+[CI](.github/workflows/validate.yml) runs `actionlint` and validates all five preset files and this repository's `renovate.json` with `renovate-config-validator`.
 Check each consuming repository's Renovate configuration with the validator.

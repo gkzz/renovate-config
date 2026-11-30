@@ -1,0 +1,31 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
+    {
+      description: "Run go mod tidy after Go module dependency updates",
+      matchManagers: ["gomod"],
+      matchDatasources: ["go"],
+      postUpdateOptions: ["gomodTidy"],
+    },
+    {
+      description: "Enable indirect Go module dependency updates",
+      matchManagers: ["gomod"],
+      matchDepTypes: ["indirect"],
+      enabled: true,
+    },
+    {
+      description: "Disable major updates for indirect Go module dependencies",
+      matchManagers: ["gomod"],
+      matchDepTypes: ["indirect"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+    {
+      description: "Disable standalone updates to the minimum Go version",
+      matchManagers: ["gomod"],
+      matchDatasources: ["golang-version"],
+      matchDepTypes: ["golang"],
+      enabled: false,
+    },
+  ],
+}
