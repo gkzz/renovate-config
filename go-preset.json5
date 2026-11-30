@@ -2,20 +2,45 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   packageRules: [
     {
-      description: "Run go mod tidy after Go module dependency updates",
+      description: "Run go mod tidy and add review notes for Go module dependency updates",
       matchManagers: ["gomod"],
       matchDatasources: ["go"],
       postUpdateOptions: ["gomodTidy"],
+      prBodyNotes: [
+        "Review changes to `go.mod` and `go.sum` for unexpected transitive dependency changes or a higher minimum Go version. If artifact updates were skipped or failed, run `go mod tidy` locally as needed.",
+      ],
+    },
+    {
+      description: "Review Go module major migrations",
+      matchManagers: ["gomod"],
+      matchDatasources: ["go"],
+      matchUpdateTypes: ["major"],
+      prBodyNotes: [
+        "Check the migration guide for breaking changes, update import paths and application code as needed, then run `go mod tidy` and the affected tests.",
+      ],
+    },
+    {
+      // Match both tagged v0 releases and v0 pseudo-versions.
+      description: "Review compatibility when updating from pre-v1 Go module versions",
+      matchManagers: ["gomod"],
+      matchDatasources: ["go"],
+      matchCurrentVersion: "/^v?0\\./",
+      prBodyNotes: [
+        "Pre-v1 Go modules can introduce breaking changes even in minor or patch releases. Check API and behavior compatibility, including commit changes for pseudo-versions.",
+      ],
     },
     {
       description: "Enable indirect Go module dependency updates",
       matchManagers: ["gomod"],
+      matchDatasources: ["go"],
       matchDepTypes: ["indirect"],
       enabled: true,
     },
     {
+      // Apply the major exception after enabling indirect updates.
       description: "Disable major updates for indirect Go module dependencies",
       matchManagers: ["gomod"],
+      matchDatasources: ["go"],
       matchDepTypes: ["indirect"],
       matchUpdateTypes: ["major"],
       enabled: false,
