@@ -15,7 +15,7 @@ Extend the default preset from your repository's Renovate configuration:
 
 [`default.json`](default.json) loads the shared policy from [`renovate.json5`](renovate.json5).
 Keep rules for specific files, tools, and dependency groups in the consuming repository.
-This repository defines shared policy; Mend-hosted Renovate creates update PRs.
+This repository defines shared policy. Mend-hosted Renovate creates update PRs.
 
 ## Update policy
 
@@ -30,7 +30,7 @@ The default preset pins actions inline to commit SHAs.
 Repositories using `actions.lock` can also extend the optional [`actions-lock`](actions-lock.json) preset.
 See [the lockfile guide](docs/actions-lock.md) for setup and updates.
 
-このリポジトリ自身も [renovate.json](renovate.json) で両方の preset を適用し、[actions.lock](.github/workflows/actions.lock) と[検証 CI](.github/workflows/verify-lockfile.yml) を管理します。運用手順は[ガイド](docs/actions-lock.md)を参照してください。
+This repository also applies both presets in [renovate.json](renovate.json) and maintains its own [actions.lock](.github/workflows/actions.lock) and [CI verification workflow](.github/workflows/verify-lockfile.yml).
 
 ## Node.js
 
