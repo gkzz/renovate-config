@@ -1,0 +1,37 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  constraints: {
+    // Use the same gh-actions-lock version to regenerate actions.lock in Renovate
+    // as the verification workflow uses to check it. Keep these pins in sync.
+    ghActionsLock: "v0.4.1",
+  },
+  // Track both the workflow install pin and this preset's constraint.
+  customManagers: [
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^(\\.github/workflows/.*\\.ya?ml)$/"],
+      matchStrings: [
+        "gh extension install github/gh-actions-lock --pin (?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)",
+      ],
+      depNameTemplate: "github/gh-actions-lock",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^actions-lock\\.json5$/"],
+      matchStrings: [
+        '(?:^|\\n)[ \\t]*ghActionsLock:[ \\t]*"(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)"',
+      ],
+      depNameTemplate: "github/gh-actions-lock",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver",
+    },
+  ],
+  packageRules: [
+    {
+      matchPackageNames: ["github/gh-actions-lock"],
+      groupName: "gh-actions-lock",
+    },
+  ],
+}
