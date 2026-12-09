@@ -2,11 +2,17 @@
 
 This repository records action dependencies in `.github/workflows/actions.lock`.
 
-- Add `github>gkzz/renovate-config:actions-lock.json5` to your Renovate configuration's `extends` list. If you already use the preset, replace the old `github>gkzz/renovate-config:actions-lock` reference.
+- Add `github>gkzz/renovate-config:actions-lock.json5` to your Renovate configuration's `extends` list.
 - Use the version set in the preset's `constraints.ghActionsLock` for your verification workflow's `gh extension install --pin` command. Keep both pins in sync when updating the extension.
 - Before merging the first Renovate action update, check that it also updates the lockfile.
 - Review the workflow changes and resolved commits before merging.
 - The verification workflow checks the lockfile on pull requests, pushes to `main`, and manual dispatches.
+
+## Migrate from the JSON preset
+
+1. Merge the PR in `gkzz/renovate-config` that adds `actions-lock.json5` alongside `actions-lock.json`.
+2. In each repository that uses `github>gkzz/renovate-config:actions-lock`, replace it with `github>gkzz/renovate-config:actions-lock.json5`. Check that the verification workflow uses the same version as the new preset, then merge the migration PR.
+3. After all consumer migration PRs have merged, remove `actions-lock.json` and its CI validation entry in a follow-up PR in `gkzz/renovate-config`.
 
 For setup and manual changes, follow the official documentation:
 

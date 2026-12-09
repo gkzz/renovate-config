@@ -5,8 +5,7 @@
     // as the verification workflow uses to check it. Keep these pins in sync.
     ghActionsLock: "v0.4.1",
   },
-  // Track the version pinned in workflow install commands so Renovate can
-  // propose updates when github/gh-actions-lock publishes a new release.
+  // Track both the workflow install pin and this preset's constraint.
   customManagers: [
     {
       customType: "regex",
@@ -17,6 +16,22 @@
       depNameTemplate: "github/gh-actions-lock",
       datasourceTemplate: "github-releases",
       versioningTemplate: "semver",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^actions-lock\\.json5$/"],
+      matchStrings: [
+        '(?:^|\\n)[ \\t]*ghActionsLock:[ \\t]*"(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)"',
+      ],
+      depNameTemplate: "github/gh-actions-lock",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver",
+    },
+  ],
+  packageRules: [
+    {
+      matchPackageNames: ["github/gh-actions-lock"],
+      groupName: "gh-actions-lock",
     },
   ],
 }
