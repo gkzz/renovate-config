@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Validate Renovate config
-        uses: docker://ghcr.io/renovatebot/renovate:44.206.2@sha256:d515a99f5d14d1c62b792ee61339d165dd9d20ee82ca9d5379daf639050bab51
+        uses: docker://ghcr.io/renovatebot/renovate:44.232.0@sha256:1adba92a09e001e9a1a4749485d57c8424cb6bc572967afdcdd09a1af2a02dd0
         with:
           entrypoint: renovate-config-validator
           args: --no-global default.json renovate.json5 actions-lock.json actions-lock.json5 node-preset.json5 go-preset.json5 renovate.json
