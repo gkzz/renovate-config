@@ -35,7 +35,10 @@
 
   // Dependency Dashboard を有効にし、dependency update の確認・承認キューとして使用する。
   // Enable the Dependency Dashboard as a queue for reviewing and approving updates.
-  dependencyDashboard: true,
+  dependencyDashboard: {
+    enabled: true,
+    footer: "## Update review policy\n\nUse the dashboard as a review queue. Branches and PRs are created only after approving updates from the dashboard. Merge candidates should satisfy the stability window, CI, release-note/changelog checks, and an explicit need/risk judgment. See [gkzz/renovate-config](https://github.com/gkzz/renovate-config) for the shared Renovate review policy.",
+  },
 
   // 全ての dependency update は Dependency Dashboard での事前承認を必須化する。
   // Require prior approval in the Dependency Dashboard for all dependency updates.
@@ -48,10 +51,6 @@
   // 変更履歴やリリースノートを取得できない場合は、PR の表にあるソース情報を手がかりに手動で確認する。
   // If neither is available, review the changes manually using the source information in the PR table.
   fetchChangeLogs: "pr",
-
-  // Dependency Dashboard に共通のレビュー方針を表示する。
-  // Display the shared review policy in the Dependency Dashboard.
-  dependencyDashboardFooter: "## Update review policy\n\nUse the dashboard as a review queue. Branches and PRs are created only after approving updates from the dashboard. Merge candidates should satisfy the stability window, CI, release-note/changelog checks, and an explicit need/risk judgment. See [gkzz/renovate-config](https://github.com/gkzz/renovate-config) for the shared Renovate review policy.",
 
   // リリースから14日未満のバージョンは通常の更新候補として採用せず、安定化期間を設ける。
   // Require a 14-day stability window before considering a release for routine updates.
