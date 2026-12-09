@@ -10,8 +10,10 @@ This repository records action dependencies in `.github/workflows/actions.lock`.
 
 ## Migrate from the JSON preset
 
-1. Merge the PR in `gkzz/renovate-config` that adds `actions-lock.json5` alongside `actions-lock.json`.
-2. In each repository that uses `github>gkzz/renovate-config:actions-lock`, replace it with `github>gkzz/renovate-config:actions-lock.json5`. Check that the verification workflow uses the same version as the new preset, then merge the migration PR.
+The shared repository publishes both [`actions-lock.json5`](../actions-lock.json5) and the legacy [`actions-lock.json`](../actions-lock.json) on `main`. The legacy file remains available during migration.
+
+1. In each repository that uses `github>gkzz/renovate-config:actions-lock`, replace it with `github>gkzz/renovate-config:actions-lock.json5` in `extends`.
+2. Check that the verification workflow uses the version in `constraints.ghActionsLock`, then merge the migration PR.
 3. After all consumer migration PRs have merged, remove `actions-lock.json` and its CI validation entry in a follow-up PR in `gkzz/renovate-config`.
 
 For setup and manual changes, follow the official documentation:
