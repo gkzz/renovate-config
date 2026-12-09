@@ -27,7 +27,7 @@ See [the review policy](docs/review-policy.md) for review criteria and security 
 ## GitHub Actions
 
 The default preset pins actions inline to commit SHAs.
-Repositories using `actions.lock` can also extend the optional [`actions-lock`](actions-lock.json) preset.
+Repositories using `actions.lock` can also extend the optional [`actions-lock.json5`](actions-lock.json5) preset.
 See [the lockfile guide](docs/actions-lock.md) for setup and updates.
 
 This repository enables both presets in [renovate.json](renovate.json) and checks its [actions.lock](.github/workflows/actions.lock) with a [CI workflow](.github/workflows/verify-lockfile.yml).
