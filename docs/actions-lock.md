@@ -2,7 +2,7 @@
 
 This repository records action dependencies in `.github/workflows/actions.lock`.
 
-- Add `github>gkzz/renovate-config:actions-lock.json5` to your Renovate configuration's `extends` list.
+- Add `github>gkzz/renovate-config:actions-lock.json5` to your Renovate configuration's `extends` list. See [this repository's configuration](../renovate.json5) for an example.
 - Use the version set in the preset's `constraints.ghActionsLock` for your verification workflow's `gh extension install --pin` command. Keep both pins in sync when updating the extension.
 - Before merging the first Renovate action update, check that it also updates the lockfile.
 - Review the workflow changes and resolved commits before merging.

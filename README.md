@@ -13,7 +13,7 @@ Extend the default preset from your repository's Renovate configuration:
 }
 ```
 
-[`default.json`](default.json) loads the shared policy from [`renovate.json5`](renovate.json5).
+[`default.json`](default.json) is the entry point for the default preset. It loads the shared update policy from [`base.json5`](base.json5).
 Keep rules for specific files, tools, and dependency groups in the consuming repository.
 This repository defines the shared policy. Mend-hosted Renovate uses it to create update PRs.
 
@@ -30,7 +30,7 @@ The default preset pins actions inline to commit SHAs.
 Repositories using `actions.lock` can also extend the optional [`actions-lock.json5`](actions-lock.json5) preset.
 See [the lockfile guide](docs/actions-lock.md) for setup and updates.
 
-This repository enables both presets in [renovate.json](renovate.json) and checks its [actions.lock](.github/workflows/actions.lock) with a [CI workflow](.github/workflows/verify-lockfile.yml).
+This repository enables both presets in its own [`renovate.json5`](renovate.json5) and checks its [actions.lock](.github/workflows/actions.lock) with a [CI workflow](.github/workflows/verify-lockfile.yml).
 
 ## Node.js
 
@@ -101,5 +101,5 @@ Repositories that need to filter candidates by Go compatibility can opt in to [`
 
 ## Validation
 
-[CI](.github/workflows/validate.yml) runs `actionlint` and validates all five preset files and this repository's `renovate.json` with `renovate-config-validator`.
+[CI](.github/workflows/validate.yml) runs `actionlint` and validates all six preset files and this repository's `renovate.json5` with `renovate-config-validator`.
 Check each consuming repository's Renovate configuration with the validator.
