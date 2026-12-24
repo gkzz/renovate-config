@@ -3,7 +3,7 @@
   constraints: {
     // Use the same gh-actions-lock version to regenerate actions.lock in Renovate
     // as the verification workflow uses to check it. Keep these pins in sync.
-    ghActionsLock: "v0.4.1",
+    ghActionsLock: "v0.5.1",
   },
   // Track both the workflow install pin and this preset's constraint.
   customManagers: [
