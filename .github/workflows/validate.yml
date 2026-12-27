@@ -56,19 +56,9 @@ jobs:
           go-version: '1.26.x'
           cache: false
       - name: Compare dependencies and replay the report
-        id: vee
         uses: gkzz/vee/.github/actions/vee-diff@main
-      - name: Summarize vee trial
+        with:
+          job-summary: 'true'
+      - name: Explain Action pin coverage
         if: ${{ !cancelled() }}
-        env:
-          OUTCOME: ${{ steps.vee.outcome }}
-          DIFF_STATUS: ${{ steps.vee.outputs.diff-status || 'skipped' }}
-          SHOW_STATUS: ${{ steps.vee.outputs.show-status || 'skipped' }}
-        run: |
-          {
-            echo '### vee trial'
-            echo "- Action: $OUTCOME"
-            echo "- diff: $DIFF_STATUS"
-            echo "- show: $SHOW_STATUS"
-            echo 'Review workflow and lockfile changes in the PR diff. vee does not compare Action pins.'
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'Review workflow and lockfile changes in the PR diff. vee does not compare Action pins.' >> "$GITHUB_STEP_SUMMARY"
