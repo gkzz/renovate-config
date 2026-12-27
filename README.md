@@ -32,6 +32,16 @@ See [the lockfile guide](docs/actions-lock.md) for setup and updates.
 
 This repository enables both presets in its own [`renovate.json5`](renovate.json5) and checks its [actions.lock](.github/workflows/actions.lock) with a [CI workflow](.github/workflows/verify-lockfile.yml).
 
+### vee composite actions
+
+Add `github>gkzz/renovate-config:vee-shared.json5` after the [lockfile preset](actions-lock.json5) if you use `gkzz/vee/.github/actions/vee-diff@main` or `gkzz/vee/.github/actions/vee-pnpm-experimental@main`.
+Run `gh actions-lock` to create the initial lock entry.
+
+The [vee preset](vee-shared.json5) tracks the SHA in the shared `gkzz/vee@main` entry in `.github/workflows/actions.lock`.
+Renovate checks the digest of `main` and proposes a lockfile update without changing the workflow reference.
+Review the commit range and run `gh actions-lock --verify` before merging.
+If vee adds remote action dependencies, regenerate the lockfile and review the full dependency graph.
+
 ## Node.js
 
 Repositories managing Node.js with mise can extend the optional [`node-preset.json5`](node-preset.json5) preset after the default preset:
