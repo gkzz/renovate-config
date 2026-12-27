@@ -107,11 +107,12 @@
     },
 
     {
-      // 更新判断に必要なバージョン、リリース日時、経過日数、変更履歴の有無、確認の目安を表示する。
-      // Show versions, release dates, days since release, changelog availability, and what to focus on during review.
-      matchManagers: ["github-actions", "mise"],
+      // 同じ依存関係を複数のファイルで更新するときに、各行の対象を区別できるようにする。
+      // Identify each file when a PR updates the same dependency in multiple places.
+      matchManagers: ["github-actions", "mise", "custom.regex"],
       prBodyColumns: [
         "Package",
+        "Package file",
         "Update type",
         "Current -> Target",
         "Current age",
