@@ -19,27 +19,32 @@ This repository defines the shared policy. Mend-hosted Renovate uses it to creat
 
 ## Update policy
 
-Updates require Dependency Dashboard approval, a 14-day release age, and manual merging.
+By default, updates require Dependency Dashboard approval, a 14-day release age, and manual merging.
 The shared schedule is Monday in `Asia/Tokyo`.
 Before merging, check CI, release notes, and the need and risk of the update.
 See [the review policy](docs/review-policy.md) for review criteria and security alert settings.
 
 ## GitHub Actions
 
-The default preset pins actions inline to commit SHAs.
+The default preset pins eligible versioned actions to commit SHAs.
 Repositories using `actions.lock` can also extend the optional [`actions-lock.json5`](actions-lock.json5) preset.
 See [the lockfile guide](docs/actions-lock.md) for setup and updates.
 
-This repository enables both presets in its own [`renovate.json5`](renovate.json5) and checks its [actions.lock](.github/workflows/actions.lock) with a [CI workflow](.github/workflows/verify-lockfile.yml).
+This repository enables these presets in its own [`renovate.json5`](renovate.json5) and checks its [actions.lock](.github/workflows/actions.lock) with a [CI workflow](.github/workflows/verify-lockfile.yml).
 
 ### vee composite actions
 
 Add `github>gkzz/renovate-config:vee-shared.json5` after the [lockfile preset](actions-lock.json5) if you use `gkzz/vee/.github/actions/vee-diff@main` or `gkzz/vee/.github/actions/vee-pnpm-experimental@main`.
 Run `gh actions-lock` to create the initial lock entry.
 
-The [vee preset](vee-shared.json5) tracks the SHA in the shared `gkzz/vee@main` entry in `.github/workflows/actions.lock`.
-Renovate checks the digest of `main` and proposes a lockfile update without changing the workflow reference.
+We use our own vee actions to review dependency updates. Keep `@main` in workflows.
+The [vee preset](vee-shared.json5) tracks the commit that both actions share in the `gkzz/vee@main` entry of `.github/workflows/actions.lock`.
+
+Because vee changes frequently, only its lockfile digest updates use a one-day stability window.
+Renovate currently adds a 30-minute buffer and waits if the commit timestamp is missing.
+Other dependencies keep their existing policy. The Monday schedule in Asia/Tokyo and Dashboard approval still apply.
 Review the commit range and run `gh actions-lock --verify` before merging.
+See the [offline regression check](docs/actions-lock.md#check-the-vee-digest-preset) when upgrading the tooling.
 If vee adds remote action dependencies, regenerate the lockfile and review the full dependency graph.
 
 ## Node.js

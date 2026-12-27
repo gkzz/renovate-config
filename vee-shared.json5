@@ -19,6 +19,8 @@
       matchDatasources: ["github-digest"],
       matchPackageNames: ["gkzz/vee"],
       matchFileNames: [".github/workflows/actions.lock"],
+      matchUpdateTypes: ["digest"],
+      minimumReleaseAge: "1 day",
       prBodyNotes: [
         "Review the [vee commit range](https://github.com/gkzz/vee/compare/{{{currentDigest}}}...{{{newDigest}}}) and verify actions.lock before merging.",
       ],
