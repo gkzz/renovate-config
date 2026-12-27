@@ -23,3 +23,19 @@ For setup and manual changes, follow the official documentation:
 
 Before adding local composite actions with action dependencies, follow the official guide's
 [local action instructions](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies#3-generate-the-lockfile).
+
+## Check the vee digest preset
+
+After upgrading Renovate or gh-actions-lock, run this command from the repository root with the validation image available locally.
+
+```sh
+image=$(sed -n 's|.*uses: docker://\(ghcr.io/renovatebot/renovate:.*\)|\1|p' .github/workflows/validate.yml)
+docker run --rm -i --network none --pull=never \
+  -v "$PWD/vee-shared.json5:/work/vee-shared.json5:ro" \
+  -v "$PWD/.github/workflows/actions.lock:/work/.github/workflows/actions.lock:ro" \
+  -w /usr/local/renovate --entrypoint node "$image" \
+  --input-type=module < tests/vee-shared.mjs
+```
+
+The test uses Renovate's RE2 manager on the current lockfile and runs digest replacements on temporary fixtures.
+It imports internal Renovate modules, so check the imports when upgrading the image.
